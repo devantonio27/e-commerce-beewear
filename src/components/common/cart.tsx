@@ -1,6 +1,6 @@
 "use client";
 
-import { ShoppingBasketIcon } from "lucide-react";
+import { ShoppingBagIcon } from "lucide-react";
 import Link from "next/link";
 
 import { formatCentsToBRL } from "@/helpers/money";
@@ -18,14 +18,19 @@ import {
 } from "../ui/sheet";
 import CartItem from "./cart-item";
 
-export const Cart = () => {
+interface CartProps {
+  isOpen?: boolean;
+  onOpenChange?: (isOpen: boolean) => void;
+}
+
+export const Cart = ({ isOpen, onOpenChange }: CartProps) => {
   const { data: cart } = useCart();
 
   return (
-    <Sheet>
+    <Sheet open={isOpen} onOpenChange={onOpenChange}>
       <SheetTrigger asChild>
-        <Button variant="outline" size="icon">
-          <ShoppingBasketIcon />
+        <Button variant="ghost" size="icon" aria-label="Abrir sacola">
+          <ShoppingBagIcon className="size-5" />
         </Button>
       </SheetTrigger>
       <SheetContent className="w-full sm:max-w-sm lg:max-w-md">
